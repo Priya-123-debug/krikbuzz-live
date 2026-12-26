@@ -13,7 +13,7 @@ export const config = {
   isProduction,
   port: Number(env.PORT) || 3000,
   mongodbUri: env.MONGODB_URI || '',
-  mongodbDbName: env.MONGODB_DB_NAME || 'krikbuzz',
+  mongodbDbName: env.MONGODB_DB_NAME || 'krikbuzz-live',
   // Locally a random secret is fine: restarting just signs you out.
   jwtSecret: env.JWT_SECRET || randomBytes(32).toString('hex'),
   ballIntervalMs: Number(env.BALL_INTERVAL_MS) || 2500,
