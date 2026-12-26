@@ -25,6 +25,7 @@ export async function createServer(config, overrides = {}) {
 
   const server = createHttpServer(createApp({
     simulator, store, llm, chat,
+    corsOrigin: config.corsOrigin,
     auth: createAuthService(db, config.jwtSecret),
     predictions: createPredictionService(db, simulator),
     ask: createAskService({ simulator, llm }),
@@ -35,7 +36,7 @@ export async function createServer(config, overrides = {}) {
   await simulator.start(); // the match is ready before the first fan can connect
   await new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(config.port, resolve);
+    server.listen(config.port, '0.0.0.0', resolve);
   });
 
   return {

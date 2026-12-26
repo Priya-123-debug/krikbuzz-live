@@ -21,6 +21,21 @@ export function createApp(services) {
     });
     next();
   });
+  const allowedOrigins = (services.corsOrigin || '')
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && (allowedOrigins.includes('*') || allowedOrigins.includes(origin))) {
+      res.set('Access-Control-Allow-Origin', allowedOrigins.includes('*') ? '*' : origin);
+      res.set('Vary', 'Origin');
+      res.set('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+      res.set('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+    }
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    next();
+  });
   app.use(express.json({ limit: '10kb' }));
 
   app.get('/api/health', (_req, res) => {

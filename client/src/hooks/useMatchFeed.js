@@ -30,8 +30,14 @@ export function useMatchFeed({ onChat }) {
 
     function connect() {
       clearTimeout(retryTimer);
-      const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
-      const socket = new WebSocket(`${scheme}://${window.location.host}/ws`);
+      const wsBase = (import.meta.env.VITE_WS_URL || '').replace(/\/+$/, '');
+      const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+      const socketUrl = wsBase
+        ? `${wsBase}/ws`
+        : apiBase
+          ? `${apiBase.replace(/^http/, 'ws')}/ws`
+          : `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.host}/ws`;
+      const socket = new WebSocket(socketUrl);
       socketRef.current = socket;
       lastMessageAt = Date.now();
       socket.onopen = join;

@@ -12,6 +12,7 @@ if (isProduction && !env.MONGODB_URI) throw new Error('MONGODB_URI is required i
 export const config = {
   isProduction,
   port: Number(env.PORT) || 3000,
+  corsOrigin: env.CORS_ORIGIN || '',
   mongodbUri: env.MONGODB_URI || '',
   mongodbDbName: env.MONGODB_DB_NAME || 'krikbuzz-live',
   // Locally a random secret is fine: restarting just signs you out.
