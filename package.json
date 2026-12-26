@@ -1,0 +1,31 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A real-time cricket match centre with AI commentary, predictions and fan chat",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite client",
+    "build": "vite build client",
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js",
+    "loadtest": "node scripts/loadtest.js",
+    "fakefans": "node scripts/fakefans.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.6",
+    "ws": "^8.23.4"
+  }
+}

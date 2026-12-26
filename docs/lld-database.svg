@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" width="1400" height="1010" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="LLD 2: database tables">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d4142a"/></marker></defs><rect width="1400" height="1010" fill="#fff"/>
+<text x="60" y="58" font-size="34" fill="#222" text-anchor="start" font-weight="700">LLD 2: database tables</text>
+<text x="60" y="90" font-size="18" fill="#555" text-anchor="start">Solid line: foreign key. Dashed line: linked by match_id only, no foreign key.</text>
+<rect x="60" y="140" width="360" height="244" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<rect x="60" y="140" width="360" height="44" rx="8" fill="#222" stroke="#222" stroke-width="2" />
+<text x="76" y="169" font-size="20" fill="#fff" text-anchor="start" font-weight="700">users</text>
+<text x="76" y="212" font-size="16" fill="#222" text-anchor="start" font-weight="700" font-family="Menlo, monospace">id</text>
+<text x="404" y="212" font-size="15" fill="#555" text-anchor="end">PK</text>
+<text x="76" y="242" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">name</text>
+<text x="404" y="242" font-size="15" fill="#555" text-anchor="end">text</text>
+<text x="76" y="272" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">password_hash</text>
+<text x="404" y="272" font-size="15" fill="#555" text-anchor="end">empty for guests</text>
+<text x="76" y="302" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">points</text>
+<text x="404" y="302" font-size="15" fill="#555" text-anchor="end">integer</text>
+<text x="76" y="332" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">created_at</text>
+<text x="404" y="332" font-size="15" fill="#555" text-anchor="end">time</text>
+<text x="76" y="368" font-size="15.5" fill="#d4142a" text-anchor="start" font-weight="700">Name is unique, ignoring case</text>
+<rect x="60" y="620" width="360" height="184" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<rect x="60" y="620" width="360" height="44" rx="8" fill="#222" stroke="#222" stroke-width="2" />
+<text x="76" y="649" font-size="20" fill="#fff" text-anchor="start" font-weight="700">matches</text>
+<text x="76" y="692" font-size="16" fill="#222" text-anchor="start" font-weight="700" font-family="Menlo, monospace">id</text>
+<text x="404" y="692" font-size="15" fill="#555" text-anchor="end">PK, &quot;demo&quot;</text>
+<text x="76" y="722" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">state</text>
+<text x="404" y="722" font-size="15" fill="#555" text-anchor="end">JSON scorecard</text>
+<text x="76" y="752" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">updated_at</text>
+<text x="404" y="752" font-size="15" fill="#555" text-anchor="end">time</text>
+<text x="76" y="788" font-size="15.5" fill="#d4142a" text-anchor="start" font-weight="700">One row per match, resumes on restart</text>
+<rect x="860" y="108" width="440" height="394" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<rect x="860" y="108" width="440" height="44" rx="8" fill="#222" stroke="#222" stroke-width="2" />
+<text x="876" y="137" font-size="20" fill="#fff" text-anchor="start" font-weight="700">predictions</text>
+<text x="876" y="180" font-size="16" fill="#222" text-anchor="start" font-weight="700" font-family="Menlo, monospace">id</text>
+<text x="1284" y="180" font-size="15" fill="#555" text-anchor="end">PK</text>
+<text x="876" y="210" font-size="16" fill="#222" text-anchor="start" font-weight="700" font-family="Menlo, monospace">user_id</text>
+<text x="1284" y="210" font-size="15" fill="#555" text-anchor="end">FK users</text>
+<text x="876" y="240" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">match_id</text>
+<text x="1284" y="240" font-size="15" fill="#555" text-anchor="end">text</text>
+<text x="876" y="270" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">game_no</text>
+<text x="1284" y="270" font-size="15" fill="#555" text-anchor="end">integer</text>
+<text x="876" y="300" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">innings</text>
+<text x="1284" y="300" font-size="15" fill="#555" text-anchor="end">integer</text>
+<text x="876" y="330" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">over_no</text>
+<text x="1284" y="330" font-size="15" fill="#555" text-anchor="end">integer</text>
+<text x="876" y="360" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">band</text>
+<text x="1284" y="360" font-size="15" fill="#555" text-anchor="end">0-5, 6-9, 10-14, 15+</text>
+<text x="876" y="390" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">status</text>
+<text x="1284" y="390" font-size="15" fill="#555" text-anchor="end">pending, won, lost, void</text>
+<text x="876" y="420" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">points</text>
+<text x="1284" y="420" font-size="15" fill="#555" text-anchor="end">integer</text>
+<text x="876" y="450" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">created_at</text>
+<text x="1284" y="450" font-size="15" fill="#555" text-anchor="end">time</text>
+<text x="876" y="486" font-size="15.5" fill="#d4142a" text-anchor="start" font-weight="700">UNIQUE: one guess per fan per over</text>
+<rect x="860" y="520" width="440" height="244" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<rect x="860" y="520" width="440" height="44" rx="8" fill="#222" stroke="#222" stroke-width="2" />
+<text x="876" y="549" font-size="20" fill="#fff" text-anchor="start" font-weight="700">chat_messages</text>
+<text x="876" y="592" font-size="16" fill="#222" text-anchor="start" font-weight="700" font-family="Menlo, monospace">id</text>
+<text x="1284" y="592" font-size="15" fill="#555" text-anchor="end">PK</text>
+<text x="876" y="622" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">match_id</text>
+<text x="1284" y="622" font-size="15" fill="#555" text-anchor="end">text</text>
+<text x="876" y="652" font-size="16" fill="#222" text-anchor="start" font-weight="700" font-family="Menlo, monospace">user_id</text>
+<text x="1284" y="652" font-size="15" fill="#555" text-anchor="end">FK users</text>
+<text x="876" y="682" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">text</text>
+<text x="1284" y="682" font-size="15" fill="#555" text-anchor="end">max 200, server check</text>
+<text x="876" y="712" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">created_at</text>
+<text x="1284" y="712" font-size="15" fill="#555" text-anchor="end">time</text>
+<text x="876" y="748" font-size="15.5" fill="#d4142a" text-anchor="start" font-weight="700">Newest 2,000 kept</text>
+<rect x="860" y="785" width="440" height="214" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<rect x="860" y="785" width="440" height="44" rx="8" fill="#222" stroke="#222" stroke-width="2" />
+<text x="876" y="814" font-size="20" fill="#fff" text-anchor="start" font-weight="700">balls</text>
+<text x="876" y="857" font-size="16" fill="#222" text-anchor="start" font-weight="700" font-family="Menlo, monospace">match_id</text>
+<text x="1284" y="857" font-size="15" fill="#555" text-anchor="end">PK, FK matches</text>
+<text x="876" y="887" font-size="16" fill="#222" text-anchor="start" font-weight="700" font-family="Menlo, monospace">seq</text>
+<text x="1284" y="887" font-size="15" fill="#555" text-anchor="end">PK, never resets</text>
+<text x="876" y="917" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">game_no</text>
+<text x="1284" y="917" font-size="15" fill="#555" text-anchor="end">integer</text>
+<text x="876" y="947" font-size="16" fill="#222" text-anchor="start" font-family="Menlo, monospace">data</text>
+<text x="1284" y="947" font-size="15" fill="#555" text-anchor="end">JSON</text>
+<text x="876" y="983" font-size="15.5" fill="#d4142a" text-anchor="start" font-weight="700">PRIMARY KEY blocks a duplicate ball</text>
+<path d="M420 232H860" fill="none" stroke="#222" stroke-width="2.2"/>
+<text x="430" y="224" font-size="17" fill="#222" text-anchor="start" font-weight="700">1</text>
+<text x="850" y="224" font-size="16" fill="#222" text-anchor="end" font-weight="700">many</text>
+<path d="M420 292H600V600H860" fill="none" stroke="#222" stroke-width="2.2"/>
+<text x="430" y="284" font-size="17" fill="#222" text-anchor="start" font-weight="700">1</text>
+<text x="850" y="592" font-size="16" fill="#222" text-anchor="end" font-weight="700">many</text>
+<path d="M420 762H740V860H860" fill="none" stroke="#222" stroke-width="2.2"/>
+<text x="430" y="754" font-size="17" fill="#222" text-anchor="start" font-weight="700">1</text>
+<text x="850" y="852" font-size="16" fill="#222" text-anchor="end" font-weight="700">many</text>
+<path d="M420 692H680V360H860" fill="none" stroke="#222" stroke-width="2.2" stroke-dasharray="7 6"/>
+<path d="M680 640H860" fill="none" stroke="#222" stroke-width="2.2" stroke-dasharray="7 6"/>
+<text x="430" y="684" font-size="17" fill="#222" text-anchor="start" font-weight="700">1</text>
+<text x="850" y="352" font-size="16" fill="#222" text-anchor="end" font-weight="700">many</text>
+<text x="850" y="632" font-size="16" fill="#222" text-anchor="end" font-weight="700">many</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1090" width="1400" height="1090" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Krikbuzz Live high level design: fans use REST and WebSocket to reach one Node.js server, which uses Postgres and the Groq LLM API">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d4142a"/></marker></defs>
+<rect width="1400" height="1090" fill="#fff"/>
+<text x="100" y="58" font-size="34" font-weight="700" fill="#111">Krikbuzz Live: high level design</text>
+<text x="100" y="90" font-size="18" fill="#555">Red path: how one new ball reaches every fan</text>
+
+<rect x="100" y="120" width="1200" height="100" rx="10" fill="#111"/>
+<rect x="100" y="330" width="1200" height="440" rx="12" fill="#f3f3f3" stroke="#111" stroke-width="2"/>
+<text x="700" y="366" text-anchor="middle" font-size="21" font-weight="700" fill="#111">One Node.js server (Render)</text>
+<g fill="#fff" stroke="#111" stroke-width="2">
+<rect x="160" y="400" width="400" height="100" rx="8"/><rect x="840" y="400" width="400" height="100" rx="8"/>
+<rect x="160" y="620" width="400" height="100" rx="8"/><rect x="840" y="620" width="400" height="100" rx="8" stroke="#d4142a" stroke-width="3"/>
+<rect x="160" y="930" width="400" height="100" rx="8"/><rect x="840" y="930" width="400" height="100" rx="8"/></g>
+
+<g text-anchor="middle" font-size="22" font-weight="700" fill="#111">
+<text x="700" y="164" fill="#fff">Fan's phone (React)</text>
+<text x="360" y="444">Express API (REST)</text><text x="1040" y="444">WebSocket hub</text>
+<text x="360" y="664">Services</text><text x="1040" y="664">Ball simulator</text>
+<text x="360" y="974">LLM API (Groq)</text><text x="1040" y="974">Postgres (Supabase)</text></g>
+<g text-anchor="middle" font-size="17" fill="#444">
+<text x="700" y="194" fill="#ddd">scoreboard, ball feed, predictions, chat, Ask the match</text>
+<text x="360" y="474">login, predict, chat, ask</text><text x="1040" y="474">pushes updates to every fan</text>
+<text x="360" y="694">auth, predictions, chat, AI</text><text x="1040" y="694">bowls a ball every 2.5s</text>
+<text x="360" y="1004">commentary, Q&amp;A, moderation</text><text x="1040" y="1004">users, matches, balls, predictions, chat</text></g>
+
+<g fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#a)">
+<path d="M360 220V398"/><path d="M1140 220V398"/><path d="M360 500V618"/>
+<path d="M500 620V560H900V502"/><path d="M280 720V928"/><path d="M480 720V850H920V928"/>
+<path d="M562 670H838" marker-start="url(#a)"/></g>
+<g fill="none" stroke="#d4142a" stroke-width="4" marker-end="url(#r)">
+<path d="M1060 720V928"/><path d="M1040 620V502"/><path d="M1000 400V222"/></g>
+
+<g font-size="17" fill="#222">
+<text x="376" y="282">REST: “do this”</text>
+<text x="1156" y="272">Reconnect: “my last</text><text x="1156" y="294">ball was 41”</text>
+<text x="700" y="550" text-anchor="middle">new chat message</text>
+<text x="700" y="658" text-anchor="middle">scorecard, AI commentary</text>
+<text x="264" y="820" text-anchor="end">prompts</text><text x="264" y="842" text-anchor="end">(built-in fallback)</text>
+<text x="700" y="840" text-anchor="middle">read and save</text></g>
+<g font-size="18" font-weight="700" fill="#d4142a">
+<text x="1078" y="830">1. Save the ball first</text><text x="1058" y="568">2. Announce “new ball”</text>
+<text x="984" y="282" text-anchor="end">3. WebSocket push to all fans</text></g>
+</svg>

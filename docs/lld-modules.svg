@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1130" width="1700" height="1130" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="LLD 1: code modules">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d4142a"/></marker></defs><rect width="1700" height="1130" fill="#fff"/>
+<text x="60" y="58" font-size="34" fill="#222" text-anchor="start" font-weight="700">LLD 1: code modules</text>
+<text x="60" y="90" font-size="18" fill="#555" text-anchor="start">Who calls whom. Red path: a new ball. Only the main calls are drawn.</text>
+<rect x="50" y="120" width="1300" height="150" rx="12" fill="#f3f3f3" stroke="#aaa" stroke-width="1.5" />
+<text x="183" y="148" font-size="17" fill="#222" text-anchor="start" font-weight="700">client/src</text>
+<rect x="50" y="340" width="1300" height="150" rx="12" fill="#f3f3f3" stroke="#aaa" stroke-width="1.5" />
+<text x="183" y="368" font-size="17" fill="#222" text-anchor="start" font-weight="700">server/http and server/realtime</text>
+<rect x="50" y="580" width="1300" height="320" rx="12" fill="#f3f3f3" stroke="#aaa" stroke-width="1.5" />
+<text x="183" y="608" font-size="17" fill="#222" text-anchor="start" font-weight="700">server/services</text>
+<rect x="1420" y="580" width="230" height="320" rx="12" fill="#f3f3f3" stroke="#aaa" stroke-width="1.5" />
+<text x="1440" y="608" font-size="17" fill="#222" text-anchor="start" font-weight="700">server/engine</text>
+<rect x="50" y="970" width="1300" height="120" rx="12" fill="#f3f3f3" stroke="#aaa" stroke-width="1.5" />
+<text x="183" y="998" font-size="17" fill="#222" text-anchor="start" font-weight="700">server/db</text>
+<rect x="80" y="165" width="575" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="367.5" y="202.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">components/ and lib/api.js</text>
+<text x="367.5" y="224.0" font-size="14.5" fill="#555" text-anchor="middle">screens and REST calls</text>
+<rect x="700" y="165" width="230" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="815.0" y="202.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">feedReducer.js</text>
+<text x="815.0" y="224.0" font-size="14.5" fill="#555" text-anchor="middle">message to screen state</text>
+<rect x="1000" y="165" width="320" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="1160.0" y="202.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">useMatchFeed.js</text>
+<text x="1160.0" y="224.0" font-size="14.5" fill="#555" text-anchor="middle">reconnect and catch-up</text>
+<rect x="80" y="385" width="175" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="167.5" y="422.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">routes/auth.js</text>
+<text x="167.5" y="444.0" font-size="14.5" fill="#555" text-anchor="middle">sign in, guest</text>
+<rect x="280" y="385" width="575" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="567.5" y="422.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">routes/matches.js</text>
+<text x="567.5" y="444.0" font-size="14.5" fill="#555" text-anchor="middle">rate limits and sign-in check (middleware.js)</text>
+<rect x="1000" y="385" width="320" height="80" rx="8" fill="#fff" stroke="#d4142a" stroke-width="3" />
+<text x="1160.0" y="422.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">realtime/hub.js</text>
+<text x="1160.0" y="444.0" font-size="14.5" fill="#555" text-anchor="middle">one list of connected fans</text>
+<rect x="80" y="630" width="175" height="85" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="167.5" y="669.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">authService</text>
+<text x="167.5" y="691.5" font-size="14.5" fill="#555" text-anchor="middle">scrypt, JWT</text>
+<rect x="280" y="630" width="175" height="85" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="367.5" y="669.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">predictionService</text>
+<text x="367.5" y="691.5" font-size="14.5" fill="#555" text-anchor="middle">open over, points</text>
+<rect x="480" y="630" width="175" height="85" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="567.5" y="669.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">chatService</text>
+<text x="567.5" y="691.5" font-size="14.5" fill="#555" text-anchor="middle">check, save, emit</text>
+<rect x="680" y="630" width="175" height="85" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="767.5" y="669.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">askService</text>
+<text x="767.5" y="691.5" font-size="14.5" fill="#555" text-anchor="middle">reads the scorecard</text>
+<rect x="880" y="630" width="175" height="85" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="967.5" y="669.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">aiCommentator</text>
+<text x="967.5" y="691.5" font-size="14.5" fill="#555" text-anchor="middle">wickets and sixes</text>
+<rect x="1145" y="630" width="175" height="85" rx="8" fill="#fff" stroke="#d4142a" stroke-width="3" />
+<text x="1232.5" y="669.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">simulator</text>
+<text x="1232.5" y="691.5" font-size="14.5" fill="#555" text-anchor="middle">tick() every 2.5s</text>
+<rect x="530" y="790" width="525" height="80" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="792.5" y="827.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">llm.js</text>
+<text x="792.5" y="849.0" font-size="14.5" fill="#555" text-anchor="middle">call budget, returns null on failure</text>
+<rect x="1145" y="790" width="175" height="80" rx="8" fill="#fff" stroke="#d4142a" stroke-width="3" />
+<text x="1232.5" y="827.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">matchStore</text>
+<text x="1232.5" y="849.0" font-size="14.5" fill="#555" text-anchor="middle">saveBall()</text>
+<rect x="1440" y="625" width="190" height="75" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="1535.0" y="659.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">matchEngine</text>
+<text x="1535.0" y="681.5" font-size="14.5" fill="#555" text-anchor="middle">applyBall()</text>
+<rect x="1440" y="715" width="190" height="75" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="1535.0" y="749.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">ballGenerator</text>
+<text x="1535.0" y="771.5" font-size="14.5" fill="#555" text-anchor="middle">randomOutcome()</text>
+<rect x="1440" y="805" width="190" height="75" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="1535.0" y="839.5" font-size="18" fill="#222" text-anchor="middle" font-weight="700">commentary</text>
+<text x="1535.0" y="861.5" font-size="14.5" fill="#555" text-anchor="middle">describeBall()</text>
+<rect x="80" y="1010" width="1240" height="60" rx="8" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="700.0" y="1047.0" font-size="18" fill="#222" text-anchor="middle" font-weight="700">db/index.js and schema.sql (Postgres)</text>
+<path d="M1000 205H932" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M167 245V383" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M560 245V383" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="183" y="318" font-size="16" fill="#222" text-anchor="start">/api/auth</text>
+<text x="576" y="318" font-size="16" fill="#222" text-anchor="start">/api/matches</text>
+<path d="M1220 385V247" fill="none" stroke="#d4142a" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="1236" y="310" font-size="17" fill="#d4142a" text-anchor="start" font-weight="700">ball</text>
+<path d="M1060 245V383" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1046" y="318" font-size="16" fill="#222" text-anchor="end">join, lastSeq</text>
+<path d="M167 465V628" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M367 465V628" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M540 465V628" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M767 465V628" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M620 630V535H1060V467" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="925" y="526" font-size="16" fill="#222" text-anchor="middle">chat message</text>
+<path d="M1232 630V467" fill="none" stroke="#d4142a" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="1248" y="540" font-size="17" fill="#d4142a" text-anchor="start" font-weight="700">2. emit ball</text>
+<path d="M1145 655H1057" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1101" y="646" font-size="14.5" fill="#222" text-anchor="middle">ball</text>
+<path d="M1055 695H1143" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1101" y="714" font-size="14.5" fill="#222" text-anchor="middle">AI text</text>
+<path d="M600 715V788" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="612" y="758" font-size="14.5" fill="#222" text-anchor="start">moderation.js</text>
+<path d="M767 715V788" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M967 715V788" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1232 715V788" fill="none" stroke="#d4142a" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="1220" y="758" font-size="17" fill="#d4142a" text-anchor="end" font-weight="700">1. save</text>
+<path d="M1320 672H1438" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1385" y="662" font-size="14.5" fill="#222" text-anchor="middle">rules</text>
+<path d="M167 715V1008" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M367 715V1008" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M505 715V1008" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1232 870V1008" fill="none" stroke="#d4142a" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="1248" y="940" font-size="17" fill="#d4142a" text-anchor="start" font-weight="700">one transaction</text>
+<text x="1420" y="1000" font-size="16" fill="#222" text-anchor="start" font-weight="700">The engine is pure:</text>
+<text x="1420" y="1024" font-size="16" fill="#222" text-anchor="start">no database, no network.</text>
+</svg>

@@ -1,0 +1,108 @@
+/* Look: an old hand-operated scoreboard. Dark green boards, painted number plates, a red ball. */
+:root {
+  --board: #12352b; --board-line: #2b5446; --board-text: #dcebe2; --plate: #f7f4e8;
+  --page: #eef1ec; --surface: #fff; --text: #16211c; --muted: #56655d; --line: #d3dad4;
+  --red: #b3261e; --four: #1c5fa8; --six: #6a3a9c; --ok: #1b6e45;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0d1512; --surface: #16211c; --text: #e6eee9; --muted: #9cada4; --line: #2a3831;
+    --red: #ef7067; --ok: #6cc596; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.45 system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; border-radius: 6px; background: var(--board); color: #fff; min-height: 44px; padding: 0 16px; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid #e0a92e; outline-offset: 2px; }
+input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.plain { background: none; color: inherit; border: 1px solid var(--line); font-size: 14px; }
+.plain[aria-pressed=true] { background: var(--board); color: #fff; }
+
+.app { max-width: 620px; min-height: 100dvh; margin: auto; background: var(--surface); }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px; background: var(--board); color: #fff; }
+.topbar h1 { font: 700 24px var(--display); white-space: nowrap; }
+.topbar h1 span { color: #f0b9b4; }
+.account { padding: 0; font-size: 14px; background: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.board { position: sticky; top: 0; z-index: 2; padding: 10px 16px 12px; background: var(--board); color: var(--board-text); border-top: 1px solid var(--board-line); }
+.board.loading { padding: 60px 16px; text-align: center; }
+.board-top { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+.status::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #e0a92e; }
+.status.live::before { background: #ff6b5f; }
+.status.offline::before { background: #93a59c; }
+.first-innings { margin-top: 8px; font-size: 14px; }
+.score { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.score h2 { font: 500 27px/1.05 var(--display); color: #fff; }
+.runs { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.runs small { font: 500 19px var(--display); }
+.plate { padding: 0 10px; border-radius: 4px; background: var(--plate); color: #17231d; font: 700 48px/1.15 var(--display); font-variant-numeric: tabular-nums; animation: flip .28s ease-out; }
+.plate i { margin: 0 2px; font-style: normal; font-weight: 500; color: #7c8078; }
+@keyframes flip { from { transform: rotateX(70deg); } }
+@media (prefers-reduced-motion: reduce) { .plate { animation: none; } }
+.situation { margin-top: 4px; font-weight: 600; color: #fff; }
+.players { margin-top: 8px; font-size: 14px; }
+.players p { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.players .bowler { margin-top: 3px; padding-top: 3px; border-top: 1px solid var(--board-line); }
+.over { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; margin-top: 8px; }
+.chip { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #dfe6e1; color: #17231d; font: 700 16px var(--display); }
+.chip.four { background: var(--four); color: #fff; }
+.chip.six { background: var(--six); color: #fff; }
+.chip.wicket { background: #b3261e; color: #fff; }
+
+.notice p { padding: 8px 16px; font-size: 14px; }
+.notice .offline { background: #f6e3b4; color: #46340a; }
+.notice .caughtup { background: #cfe8d9; color: #0f3d27; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; padding: 0 4px; border-radius: 0; background: none; color: var(--muted); border-bottom: 3px solid transparent; }
+.tabs button[aria-current] { color: var(--text); font-weight: 600; border-color: var(--red); }
+main { padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
+h3 { font: 700 21px/1.2 var(--display); }
+main .rows + h3, .bands + h3 { margin-top: 28px; }
+.hint { color: var(--muted); font-size: 14px; }
+.error { margin: 10px 0; color: var(--red); font-size: 14px; }
+.toolbar { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+
+.ball { display: grid; grid-template-columns: 34px 30px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.ball .label { padding-top: 4px; color: var(--muted); font: 500 17px var(--display); }
+.who { color: var(--muted); font-size: 13px; }
+.who em { margin-left: 8px; padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; font-style: normal; font-size: 11px; }
+.is-wicket p:last-child { font-weight: 600; }
+.over-end { display: flex; justify-content: space-between; margin: 10px 0 0; padding: 6px 10px; border-radius: 4px; background: var(--page); font-size: 14px; font-weight: 600; }
+.more { width: 100%; margin-top: 14px; }
+
+.card { margin-top: 18px; }
+.card h3 { display: flex; justify-content: space-between; }
+table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; }
+td small { display: block; color: var(--muted); }
+
+.bands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.bands button { display: flex; align-items: center; justify-content: space-between; min-height: 64px; border: 2px solid var(--line); background: none; color: inherit; }
+.bands strong { font: 700 28px var(--display); }
+.bands button[aria-pressed=true] { opacity: 1; border-color: var(--ok); }
+.rows li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.won { color: var(--ok); font-weight: 600; }
+.lost, .void, .pending { color: var(--muted); }
+.leaders i { display: inline-block; width: 30px; font: 700 18px var(--display); color: var(--muted); }
+.leaders .me { font-weight: 700; }
+
+.chat { height: 44dvh; min-height: 200px; overflow-y: auto; }
+.chat li { padding: 6px 0; overflow-wrap: anywhere; }
+.chat .mine b { color: var(--ok); }
+.composer { display: flex; gap: 8px; margin-top: 12px; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.answers li { padding: 14px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.answers small { color: var(--muted); }
+
+dialog { width: min(400px, calc(100% - 32px)); padding: 20px; border: 0; border-radius: 10px; background: var(--surface); color: var(--text); }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+dialog form { display: grid; gap: 12px; margin: 18px 0; padding-top: 16px; border-top: 1px solid var(--line); }
+dialog label { font-size: 14px; }
+dialog .primary { width: 100%; margin-top: 14px; }
+dialog .toolbar { margin: 0; }

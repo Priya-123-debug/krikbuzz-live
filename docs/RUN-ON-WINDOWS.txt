@@ -1,0 +1,74 @@
+KRIKBUZZ LIVE: HOW TO RUN ON WINDOWS
+====================================
+
+You do not need a database or an API key.
+
+
+FIRST TIME
+----------
+1. Install Node.js, version 22 or newer, from https://nodejs.org
+   Keep all the default options. Restart the computer if Node is not found later.
+
+2. Right-click krikbuzz-live.zip and choose "Extract All".
+   Do not run the app from inside the zip.
+
+3. Open the extracted folder until you see package.json and start.bat.
+
+4. Double-click start.bat
+   If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
+
+5. Wait while it installs and builds. This needs internet the first time.
+   Your browser then opens http://localhost:3000
+   If the page does not load at first, wait a few seconds and refresh.
+
+
+NEXT TIME
+---------
+Double-click start.bat again. It skips the install.
+
+
+TO STOP
+-------
+Press Ctrl + C in the black window, or close that window.
+
+
+IF YOU PREFER TO TYPE THE COMMANDS
+----------------------------------
+Open the folder, click the address bar, type cmd and press Enter. Then run:
+
+    npm install
+    npm run build
+    npm start
+
+Open http://localhost:3000
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+"node is not recognized"
+    Install Node.js (step 1), then close the window and try again.
+
+"running scripts is disabled on this system"
+    You are in PowerShell. Use cmd as described above.
+
+"EADDRINUSE"
+    Another program is using port 3000. In cmd, run:
+        set PORT=3001
+        start.bat
+    Then open http://localhost:3001
+
+Install fails
+    Check the internet connection. Delete the node_modules folder and try again.
+
+Windows Firewall asks for permission
+    Allow it only if you want to open the app from a phone on the same Wi-Fi.
+
+
+OPTIONAL
+--------
+Fake fans who chat and predict (keep the app running, open a second cmd window):
+    npm run fakefans
+
+Turn on AI: copy .env.example to .env with
+    copy .env.example .env
+then open .env in Notepad, put a Groq key after LLM_API_KEY= and restart the app.
