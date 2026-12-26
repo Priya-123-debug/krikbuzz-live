@@ -1,54 +1,70 @@
 // Saves and loads the match. The only file that writes to "matches" and "balls".
 import { settleOver } from './predictionService.js';
 
-const KEEP_GAMES = 20; // older games are deleted so the free 500 MB database never fills up
+const KEEP_GAMES = 20; // older games are deleted so the free database never fills up
 
 export function createMatchStore(db) {
   return {
     async loadState(matchId) {
-      const [row] = await db.query('SELECT state FROM matches WHERE id = $1', [matchId]);
+      const row = await db.matches.findOne({ _id: matchId }, { projection: { state: 1 } });
       return row?.state ?? null;
     },
 
     async createMatch(state) {
-      await db.query(
-        'INSERT INTO matches (id, state) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING',
-        [state.matchId, JSON.stringify(state)],
+      await db.matches.updateOne(
+        { _id: state.matchId },
+        { $setOnInsert: { state, updated_at: new Date() } },
+        { upsert: true },
       );
     },
 
-    /** Ball + scorecard + prediction results are saved together, or not at all. */
+    /** Saves ball, scorecard, and settles any completed over. */
     async saveBall(state, ball) {
-      await db.tx(async (query) => {
-        await query('INSERT INTO balls (match_id, seq, game_no, data) VALUES ($1, $2, $3, $4)',
-          [state.matchId, ball.seq, ball.gameNo, JSON.stringify(ball)]);
-        await query('UPDATE matches SET state = $2, updated_at = now() WHERE id = $1',
-          [state.matchId, JSON.stringify(state)]);
-        if (ball.overSummary) await settleOver(query, state.matchId, ball);
+      await db.balls.insertOne({
+        match_id: state.matchId,
+        seq: ball.seq,
+        game_no: ball.gameNo,
+        data: ball,
       });
+      await db.matches.updateOne(
+        { _id: state.matchId },
+        { $set: { state, updated_at: new Date() } },
+      );
+      if (ball.overSummary) await settleOver(db, state.matchId, ball);
     },
 
     async updateCommentary(matchId, seq, text) {
-      await db.query(
-        `UPDATE balls SET data = data || jsonb_build_object('text', $3::text, 'ai', true)
-         WHERE match_id = $1 AND seq = $2`, [matchId, seq, text]);
+      await db.balls.updateOne(
+        { match_id: matchId, seq },
+        { $set: { 'data.text': text, 'data.ai': true } },
+      );
     },
 
     /** Balls after a sequence number, oldest first. */
     async ballsAfter(matchId, afterSeq, limit) {
-      const rows = await db.query(
-        'SELECT data FROM balls WHERE match_id = $1 AND seq > $2 ORDER BY seq LIMIT $3',
-        [matchId, afterSeq, limit]);
+      const rows = await db.balls
+        .find({ match_id: matchId, seq: { $gt: afterSeq } })
+        .sort({ seq: 1 })
+        .limit(limit)
+        .project({ _id: 0, data: 1 })
+        .toArray();
       return rows.map((r) => r.data);
     },
 
     async deleteOldGames(matchId, currentGameNo) {
-      await db.query('DELETE FROM balls WHERE match_id = $1 AND game_no < $2', [matchId, currentGameNo - KEEP_GAMES]);
-      await db.query('DELETE FROM predictions WHERE match_id = $1 AND game_no < $2', [matchId, currentGameNo - KEEP_GAMES]);
-      await db.query(
-        `DELETE FROM chat_messages WHERE match_id = $1 AND id <
-           (SELECT min(id) FROM (SELECT id FROM chat_messages WHERE match_id = $1 ORDER BY id DESC LIMIT 2000) recent)`,
-        [matchId]);
+      const cutoff = currentGameNo - KEEP_GAMES;
+      await db.balls.deleteMany({ match_id: matchId, game_no: { $lt: cutoff } });
+      await db.predictions.deleteMany({ match_id: matchId, game_no: { $lt: cutoff } });
+      const recent = await db.chatMessages
+        .find({ match_id: matchId })
+        .sort({ id: -1 })
+        .skip(2000)
+        .limit(1)
+        .project({ id: 1 })
+        .toArray();
+      if (recent.length > 0) {
+        await db.chatMessages.deleteMany({ match_id: matchId, id: { $lte: recent[0].id } });
+      }
     },
   };
 }

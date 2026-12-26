@@ -7,14 +7,13 @@ const env = process.env;
 const isProduction = env.NODE_ENV === 'production';
 
 if (isProduction && !env.JWT_SECRET) throw new Error('JWT_SECRET is required in production');
-if (isProduction && !env.DATABASE_URL) throw new Error('DATABASE_URL is required in production');
+if (isProduction && !env.MONGODB_URI) throw new Error('MONGODB_URI is required in production');
 
 export const config = {
   isProduction,
   port: Number(env.PORT) || 3000,
-  databaseUrl: env.DATABASE_URL || '',
-  databaseCaCert: env.DATABASE_CA_CERT || '',
-  dataDir: env.DATA_DIR || '.data/pg',
+  mongodbUri: env.MONGODB_URI || '',
+  mongodbDbName: env.MONGODB_DB_NAME || 'krikbuzz',
   // Locally a random secret is fine: restarting just signs you out.
   jwtSecret: env.JWT_SECRET || randomBytes(32).toString('hex'),
   ballIntervalMs: Number(env.BALL_INTERVAL_MS) || 2500,

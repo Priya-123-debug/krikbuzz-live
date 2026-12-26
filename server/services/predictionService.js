@@ -21,45 +21,71 @@ export function createPredictionService(db, simulator) {
         throw new AppError(409, 'That over has already started. Try the next one.');
       }
       try {
-        const [row] = await db.query(
-          `INSERT INTO predictions (user_id, match_id, game_no, innings, over_no, band)
-           VALUES ($1, $2, $3, $4, $5, $6)
-           RETURNING id, game_no, innings, over_no, band, status, points`,
-          [userId, simulator.matchId, gameNo, innings, overNo, band]);
-        return row;
+        const id = await db.nextId('predictions');
+        const doc = {
+          id,
+          user_id: userId,
+          match_id: simulator.matchId,
+          game_no: gameNo,
+          innings,
+          over_no: overNo,
+          band,
+          status: 'pending',
+          points: 0,
+          created_at: new Date(),
+        };
+        await db.predictions.insertOne(doc);
+        return { id, game_no: gameNo, innings, over_no: overNo, band, status: 'pending', points: 0 };
       } catch (err) {
         if (err.code === UNIQUE_VIOLATION) throw new AppError(409, 'You have already predicted this over');
         throw err;
       }
     },
 
-    mine: (userId) => db.query(
-      `SELECT id, game_no, innings, over_no, band, status, points FROM predictions
-       WHERE user_id = $1 AND match_id = $2 ORDER BY id DESC LIMIT 20`, [userId, simulator.matchId]),
+    mine: (userId) => db.predictions
+      .find(
+        { user_id: userId, match_id: simulator.matchId },
+        { projection: { _id: 0, id: 1, game_no: 1, innings: 1, over_no: 1, band: 1, status: 1, points: 1 } },
+      )
+      .sort({ id: -1 })
+      .limit(20)
+      .toArray(),
 
-    leaderboard: () => db.query(
-      'SELECT id, name, points FROM users WHERE points > 0 ORDER BY points DESC, id LIMIT 20'),
+    leaderboard: () => db.users
+      .find({ points: { $gt: 0 } }, { projection: { _id: 0, id: 1, name: 1, points: 1 } })
+      .sort({ points: -1, id: 1 })
+      .limit(20)
+      .toArray(),
   };
 }
 
-/** Runs inside saveBall's transaction, so points can never be given twice or lost. */
-export async function settleOver(query, matchId, ball) {
+/** Settles pending predictions for a completed over and awards user points. */
+export async function settleOver(db, matchId, ball) {
   const band = bandFor(ball.overSummary.runs);
-  await query(
-    `WITH settled AS (
-       UPDATE predictions
-       SET status = CASE WHEN band = $5 THEN 'won' ELSE 'lost' END,
-           points = CASE WHEN band = $5 THEN $6::int ELSE 0 END
-       WHERE match_id = $1 AND game_no = $2 AND innings = $3 AND over_no = $4 AND status = 'pending'
-       RETURNING user_id, points)
-     UPDATE users SET points = users.points + settled.points
-     FROM settled WHERE users.id = settled.user_id`,
-    [matchId, ball.gameNo, ball.innings, ball.overSummary.overNo, band.id, band.points]);
+  const filter = {
+    match_id: matchId,
+    game_no: ball.gameNo,
+    innings: ball.innings,
+    over_no: ball.overSummary.overNo,
+    status: 'pending',
+  };
+  const pending = await db.predictions.find(filter).toArray();
+  for (const p of pending) {
+    const won = p.band === band.id;
+    const points = won ? band.points : 0;
+    const res = await db.predictions.updateOne(
+      { _id: p._id, status: 'pending' },
+      { $set: { status: won ? 'won' : 'lost', points } },
+    );
+    if (res.modifiedCount === 1 && won) {
+      await db.users.updateOne({ id: p.user_id }, { $inc: { points } });
+    }
+  }
   if (ball.inningsComplete) {
     // The innings ended early: overs that will never be bowled are cancelled.
-    await query(
-      `UPDATE predictions SET status = 'void'
-       WHERE match_id = $1 AND game_no = $2 AND innings = $3 AND status = 'pending'`,
-      [matchId, ball.gameNo, ball.innings]);
+    await db.predictions.updateMany(
+      { match_id: matchId, game_no: ball.gameNo, innings: ball.innings, status: 'pending' },
+      { $set: { status: 'void' } },
+    );
   }
 }

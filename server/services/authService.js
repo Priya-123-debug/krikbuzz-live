@@ -26,8 +26,16 @@ export function createAuthService(db, jwtSecret) {
 
   async function createUser(name, passwordHash) {
     try {
-      const [user] = await db.query(
-        'INSERT INTO users (name, password_hash) VALUES ($1, $2) RETURNING id, name, points', [name, passwordHash]);
+      const id = await db.nextId('users');
+      const user = {
+        id,
+        name,
+        nameLower: name.toLowerCase(),
+        password_hash: passwordHash,
+        points: 0,
+        created_at: new Date(),
+      };
+      await db.users.insertOne(user);
       return session(user);
     } catch (err) {
       if (err.code === UNIQUE_VIOLATION) throw new AppError(409, 'That name is taken');
@@ -48,7 +56,7 @@ export function createAuthService(db, jwtSecret) {
 
     async login({ name, password }) {
       if (typeof name !== 'string' || typeof password !== 'string') throw new AppError(400, 'Enter your name and password');
-      const [user] = await db.query('SELECT * FROM users WHERE lower(name) = lower($1)', [name]);
+      const user = await db.users.findOne({ nameLower: name.toLowerCase() });
       if (!user?.password_hash || !(await passwordMatches(password.slice(0, 100), user.password_hash))) {
         throw new AppError(401, 'Wrong name or password');
       }
@@ -61,7 +69,10 @@ export function createAuthService(db, jwtSecret) {
     async userFromToken(token) {
       try {
         const { sub } = jwt.verify(token, jwtSecret, { algorithms: ['HS256'] });
-        const [user] = await db.query('SELECT id, name, points FROM users WHERE id = $1', [Number(sub)]);
+        const user = await db.users.findOne(
+          { id: Number(sub) },
+          { projection: { _id: 0, id: 1, name: 1, points: 1 } },
+        );
         return user ?? null;
       } catch (err) {
         if (err instanceof jwt.JsonWebTokenError) return null;
