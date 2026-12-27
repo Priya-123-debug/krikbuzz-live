@@ -8,7 +8,7 @@ export function feedReducer(feed, message) {
   switch (message.type) {
     case 'sync': {
       if (!message.match) return feed;
-      const balls = Array.isArray(message.balls) ? message.balls : [];
+      const balls = Array.isArray(message.balls) ? message.balls.filter(Boolean) : [];
       if (message.reset) {
         return { ...feed, match: message.match, balls, lastSeq: message.match.seq, needsSync: false, caughtUp: 0 };
       }
