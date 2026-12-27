@@ -7,16 +7,19 @@ export const initialFeed = { match: null, balls: [], lastSeq: 0, needsSync: fals
 export function feedReducer(feed, message) {
   switch (message.type) {
     case 'sync': {
+      if (!message.match) return feed;
+      const balls = Array.isArray(message.balls) ? message.balls : [];
       if (message.reset) {
-        return { ...feed, match: message.match, balls: message.balls, lastSeq: message.match.seq, needsSync: false, caughtUp: 0 };
+        return { ...feed, match: message.match, balls, lastSeq: message.match.seq, needsSync: false, caughtUp: 0 };
       }
-      const missed = message.balls.filter((b) => b.seq > feed.lastSeq);
+      const missed = balls.filter((b) => b.seq > feed.lastSeq);
       return {
         ...feed, match: message.match, balls: [...feed.balls, ...missed].slice(-KEEP),
         lastSeq: message.match.seq, needsSync: false, caughtUp: missed.length,
       };
     }
     case 'ball': {
+      if (!message.ball) return feed;
       if (message.ball.seq <= feed.lastSeq) return feed;                                // seen it already
       if (message.ball.seq > feed.lastSeq + 1) return { ...feed, needsSync: true };     // missed one
       return { ...feed, match: message.match, balls: [...feed.balls, message.ball].slice(-KEEP), lastSeq: message.ball.seq };
