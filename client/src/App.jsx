@@ -50,9 +50,6 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <h1>Krikbuzz <span>Live</span></h1>
-        {session.user
-          ? <button className="account" onClick={session.signOut} title="Sign out">{session.user.name} · {session.user.points} pts · Sign out</button>
-          : <button className="account" onClick={askSignIn}>Sign in</button>}
       </header>
 
       <Scoreboard match={feed.match} status={status} viewers={feed.viewers} lastBall={lastBall} />
@@ -75,8 +72,6 @@ export default function App() {
         {tab === 'ask' && <AskPanel {...shared} />}
         {tab === 'leaders' && <LeaderboardPanel user={session.user} settled={settled} />}
       </main>
-
-      {signInOpen && <SignInDialog signIn={session.signIn} onClose={() => setSignInOpen(false)} />}
     </div>
   );
 }
