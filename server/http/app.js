@@ -27,7 +27,12 @@ export function createApp(services) {
     .filter(Boolean);
   app.use((req, res, next) => {
     const origin = req.headers.origin;
-    if (origin && (allowedOrigins.includes('*') || allowedOrigins.includes(origin))) {
+    const isAllowed = origin && (
+      allowedOrigins.includes('*') ||
+      allowedOrigins.includes(origin) ||
+      /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)
+    );
+    if (isAllowed) {
       res.set('Access-Control-Allow-Origin', allowedOrigins.includes('*') ? '*' : origin);
       res.set('Vary', 'Origin');
       res.set('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
